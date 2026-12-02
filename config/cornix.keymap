@@ -37,6 +37,7 @@
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
             bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
+
             tap-ms = <30>;
         };
     };
@@ -76,13 +77,15 @@
             // Encoders: left = volume, right = scroll.
 
             bindings = <
-&kp TAB         &kp Q          &kp W         &kp E          &kp R          &kp T                                     &kp Y           &kp U          &kp I                    &kp O         &kp P          &kp BSPC
-&kp LCTRL       &kp A    &kp S   &kp D   &kp F   &kp G                                     &kp H           &kp J   &kp K             &kp L   &kp SEMI &kp SQT
-&kp LEFT_SHIFT  &kp Z          &kp X         &kp C          &kp V          &kp B              &none         &none    &kp N           &kp M          &kp COMMA                &kp DOT       &kp FSLH       &kp RIGHT_SHIFT
-&none           &none          &none         &kp LGUI       &mo SYM        &lt MOUSE SPACE                           &lt FN ENTER    &mo NUM        &mt RIGHT_ALT LC(SPACE)  &none         &none          &none
+&kp TAB         &kp Q  &kp W  &kp E     &kp R    &kp T                          &kp Y         &kp U    &kp I                      &kp O    &kp P     &kp BSPC
+&kp LCTRL       &kp A  &kp S  &kp D     &kp F    &kp G                          &kp H         &kp J    &kp K                      &kp L    &kp SEMI  &kp SQT
+&kp LEFT_SHIFT  &kp Z  &kp X  &kp C     &kp V    &kp B            &none  &none  &kp N         &kp M    &kp COMMA                  &kp DOT  &kp FSLH  &kp RIGHT_SHIFT
+&none           &none  &none  &kp LGUI  &mo SYM  &lt MOUSE SPACE                &lt FN ENTER  &mo NUM  &mt (RIGHT_ALT) LC(SPACE)  &none    &none     &none
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_enc>;
+            sensor-bindings =
+                <&inc_dec_kp C_VOL_UP C_VOL_DN>,
+                <&inc_dec_kp C_AC_SCROLL_UP C_AC_SCROLL_DOWN>;
         };
 
         plain_layer {
@@ -91,10 +94,10 @@
             // Toggle from the Fn layer.
 
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans    &trans
-&trans  &kp A   &kp S   &kp D   &kp F   &trans                    &trans  &kp J   &kp K   &kp L   &kp SEMI  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans    &trans
-&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans    &trans
+&trans  &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans    &trans
+&trans  &kp A   &kp S   &kp D   &kp F   &trans                  &trans  &kp J   &kp K   &kp L   &kp SEMI  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans
+&trans  &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans    &trans
             >;
         };
 
@@ -104,50 +107,48 @@
             // &none keys are RGB controls on the corne; Cornix builds without underglow.
 
             bindings = <
-&kp GRAVE  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5                     &kp N6           &kp N7          &kp N8        &kp N9           &kp N0    &kp DELETE
-&trans     &trans  &trans  &trans  &trans  &trans                     &kp LEFT_ARROW   &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT_ARROW  &kp HOME  &kp PG_UP
-&trans     &none   &none   &trans  &trans  &none   &trans    &trans   &none            &none           &none         &none            &kp END   &kp PG_DN
-&trans     &trans  &trans  &trans  &trans  &trans                     &kp INS          &trans          &trans        &trans           &trans    &trans
+&kp GRAVE  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5                  &kp N6          &kp N7          &kp N8        &kp N9           &kp N0    &kp DELETE
+&trans     &trans  &trans  &trans  &trans  &trans                  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT_ARROW  &kp HOME  &kp PG_UP
+&trans     &none   &none   &trans  &trans  &none   &trans  &trans  &none           &none           &none         &none            &kp END   &kp PG_DN
+&trans     &trans  &trans  &trans  &trans  &trans                  &kp INS         &trans          &trans        &trans           &trans    &trans
             >;
         };
 
         raise_layer {
             display-name = "SYMBOL";
-
             bindings = <
-&kp TILDE  &kp EXCL          &kp AT        &kp HASH        &kp DLLR   &kp PRCNT                         &kp CARET  &kp AMPS       &kp ASTRK  &kp LPAR  &kp RPAR  &kp BSPC
-&trans     &kp LEFT_COMMAND  &kp LEFT_ALT  &kp LEFT_SHIFT  &kp LCTRL  &kp BACKSPACE                     &kp MINUS  &kp EQUAL      &kp LBKT   &kp RBKT  &kp BSLH  &kp GRAVE
-&trans     &none             &none         &none           &none      &none          &trans    &trans   &kp UNDER  &kp PLUS       &kp LBRC   &kp RBRC  &kp PIPE  &kp TILDE
-&trans     &trans            &trans        &trans          &trans     &kp SPACE                         &kp RET    &kp LG(SPACE)  &trans     &trans    &trans    &trans
+&kp TILDE  &kp EXCL          &kp AT        &kp HASH        &kp DLLR   &kp PRCNT                      &kp CARET  &kp AMPS       &kp ASTRK  &kp LPAR  &kp RPAR  &kp BSPC
+&trans     &kp LEFT_COMMAND  &kp LEFT_ALT  &kp LEFT_SHIFT  &kp LCTRL  &kp BACKSPACE                  &kp MINUS  &kp EQUAL      &kp LBKT   &kp RBKT  &kp BSLH  &kp GRAVE
+&trans     &none             &none         &none           &none      &none          &trans  &trans  &kp UNDER  &kp PLUS       &kp LBRC   &kp RBRC  &kp PIPE  &kp TILDE
+&trans     &trans            &trans        &trans          &trans     &kp SPACE                      &kp RET    &kp LG(SPACE)  &trans     &trans    &trans    &trans
             >;
         };
 
         layer_3 {
             display-name = "Fn";
-
             bindings = <
-&trans  &kp F1      &kp F2         &kp F3         &kp F4      &kp F5                             &kp F6       &kp F7              &kp F8        &kp F9           &kp F10          &kp F11
-&trans  &bt BT_CLR  &tog PLAIN     &trans         &sys_reset  &bootloader                        &bootloader  &trans              &trans        &trans           &kp PRINTSCREEN  &kp F12
-&trans  &trans      &kp C_BRI_DEC  &kp C_BRI_INC  &trans      &trans         &trans    &trans    &trans       &kp LC(LG(K_MUTE))  &kp C_VOL_DN  &kp C_VOLUME_UP  &kp SCROLLLOCK   &kp PAUSE_BREAK
-&trans  &trans      &trans         &trans         &trans      &kp LC(SPACE)                      &trans       &trans              &trans        &trans           &trans           &trans
+&trans  &kp F1      &kp F2         &kp F3         &kp F4      &kp F5                         &kp F6       &kp F7              &kp F8        &kp F9           &kp F10          &kp F11
+&trans  &bt BT_CLR  &tog PLAIN     &trans         &sys_reset  &bootloader                    &bootloader  &trans              &trans        &trans           &kp PRINTSCREEN  &kp F12
+&trans  &trans      &kp C_BRI_DEC  &kp C_BRI_INC  &trans      &trans         &trans  &trans  &trans       &kp LC(LG(K_MUTE))  &kp C_VOL_DN  &kp C_VOLUME_UP  &kp SCROLLLOCK   &kp PAUSE_BREAK
+&trans  &trans      &trans         &trans         &trans      &kp LC(SPACE)                  &trans       &trans              &trans        &trans           &trans           &trans
             >;
         };
 
         mouse {
             bindings = <
-&trans  &msc SCRL_UP    &kp PAGE_UP     &mmv MOVE_UP    &kp PAGE_DOWN    &msc SCRL_DOWN                       &trans         &trans  &trans  &trans  &trans  &trans
-&trans  &msc SCRL_LEFT  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &msc SCRL_RIGHT                      &trans         &trans  &trans  &trans  &trans  &trans
-&trans  &trans          &mkp LCLK       &mkp MCLK       &mkp RCLK        &trans           &trans    &trans    &trans         &trans  &trans  &trans  &trans  &trans
-&trans  &trans          &trans          &trans          &trans           &trans                               &kp LC(SPACE)  &trans  &trans  &trans  &trans  &trans
+&trans  &msc SCRL_UP    &kp PAGE_UP     &mmv MOVE_UP    &kp PAGE_DOWN    &msc SCRL_DOWN                   &trans         &trans  &trans  &trans  &trans  &trans
+&trans  &msc SCRL_LEFT  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &msc SCRL_RIGHT                  &trans         &trans  &trans  &trans  &trans  &trans
+&trans  &trans          &mkp LCLK       &mkp MCLK       &mkp RCLK        &trans           &trans  &trans  &trans         &trans  &trans  &trans  &trans  &trans
+&trans  &trans          &trans          &trans          &trans           &trans                           &kp LC(SPACE)  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         layer_5 {
             bindings = <
-&trans  &trans          &trans        &trans        &trans        &trans                       &trans            &trans                  &trans                &trans             &trans  &trans
-&trans  &bt BT_CLR_ALL  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3                 &kp LA(LG(LEFT))  &kp LG(LA(DOWN_ARROW))  &kp LA(LG(UP_ARROW))  &kp LA(LG(RIGHT))  &trans  &trans
-&trans  &trans          &trans        &trans        &trans        &trans        &trans  &trans &trans            &trans                  &trans                &trans             &trans  &trans
-&trans  &trans          &trans        &trans        &trans        &trans                       &trans            &trans                  &trans                &trans             &trans  &trans
+&trans  &trans          &trans        &trans        &trans        &trans                        &trans            &trans                  &trans                &trans             &trans  &trans
+&trans  &bt BT_CLR_ALL  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3                  &kp LA(LG(LEFT))  &kp LG(LA(DOWN_ARROW))  &kp LA(LG(UP_ARROW))  &kp LA(LG(RIGHT))  &trans  &trans
+&trans  &trans          &trans        &trans        &trans        &trans        &trans  &trans  &trans            &trans                  &trans                &trans             &trans  &trans
+&trans  &trans          &trans        &trans        &trans        &trans                        &trans            &trans                  &trans                &trans             &trans  &trans
             >;
         };
     };
