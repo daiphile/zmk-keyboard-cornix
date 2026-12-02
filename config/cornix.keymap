@@ -4,10 +4,11 @@
  * SPDX-License-Identifier: MIT
  */
 
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 40
+
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
-#define ZMK_POINTING_DEFAULT_SCRL_VAL 40
 #include <dt-bindings/zmk/pointing.h>
 
 #define BASE 0
@@ -38,6 +39,7 @@
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
             bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
+
             tap-ms = <50>;
         };
     };
@@ -77,10 +79,10 @@
             // Encoders: left = volume, right = scroll.
 
             bindings = <
-&kp TAB         &kp Q  &kp W  &kp E     &kp R    &kp T                          &kp Y         &kp U    &kp I                      &kp O    &kp P     &kp BSPC
-&kp LCTRL       &kp A  &kp S  &kp D     &kp F    &kp G                          &kp H         &kp J    &kp K                      &kp L    &kp SEMI  &kp SQT
-&kp LEFT_SHIFT  &kp Z  &kp X  &kp C     &kp V    &kp B            &none  &none  &kp N         &kp M    &kp COMMA                  &kp DOT  &kp FSLH  &kp RIGHT_SHIFT
-&none           &none  &none  &kp LGUI  &mo SYM  &lt MOUSE SPACE                &lt FN ENTER  &mo NUM  &mt RIGHT_ALT LC(SPACE)  &none    &none     &none
+&kp TAB         &kp Q  &kp W  &kp E     &kp R    &kp T                          &kp Y         &kp U    &kp I          &kp O          &kp P     &kp BSPC
+&kp LCTRL       &kp A  &kp S  &kp D     &kp F    &kp G                          &kp H         &kp J    &kp K          &kp L          &kp SEMI  &kp SQT
+&kp LEFT_SHIFT  &kp Z  &kp X  &kp C     &kp V    &kp B            &none  &none  &kp N         &kp M    &kp COMMA      &kp DOT        &kp FSLH  &kp RIGHT_SHIFT
+&none           &none  &none  &kp LGUI  &mo SYM  &lt MOUSE SPACE                &lt FN ENTER  &mo NUM  &kp BACKSPACE  &kp RIGHT_ALT  &none     &none
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_enc>;
