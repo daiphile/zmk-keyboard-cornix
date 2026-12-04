@@ -63,6 +63,12 @@
             key-positions = <43 44>;
             layers = <BASE PLAIN>;
         };
+
+        ESC2 {
+            bindings = <&kp ESC>;
+            key-positions = <15 16>;
+            layers = <BASE PLAIN>;
+        };
     };
 
     keymap {
